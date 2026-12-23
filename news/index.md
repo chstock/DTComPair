@@ -1,5 +1,16 @@
 # Changelog
 
+## DTComPair version 1.2.7 (2026-12-23)
+
+- Corrected an error in
+  [`sesp.diff.ci()`](https://chstock.github.io/DTComPair/reference/sesp.diff.ci.md)
+  affecting the confidence interval for the difference in sensitivity
+  when `ci.method = "tango"`. The confidence interval now follows the
+  convention of Test 2 minus Test 1, consistent with the reported point
+  estimate. The correction was contributed by M-Colley (GitHub pull
+  request [\#15](https://github.com/chstock/DTComPair/issues/15)) -many
+  thanks!
+
 ## DTComPair version 1.2.6 (2024-09-24)
 
 CRAN release: 2024-09-24
@@ -8,7 +19,7 @@ CRAN release: 2024-09-24
   [`acc.1test()`](https://chstock.github.io/DTComPair/reference/acc.1test.md)
   and
   [`acc.paired()`](https://chstock.github.io/DTComPair/reference/acc.paired.md)
-  now allow the user (via the argument `method.ci`)to choose from a
+  now allow the user (via the argument `method.ci`) to choose from a
   range of differnt types of confidence intervals.
 
 ## DTComPair version 1.2.4 (2024-04-10)
