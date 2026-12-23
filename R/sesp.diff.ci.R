@@ -71,21 +71,19 @@ sesp.diff.ci <- function(tab, ci.method, alpha, cont.corr) {
     spec.diff.cl <- spec.diff + c(-1,1) * qnorm(1-alpha/2) * spec.diff.se    
   }  
   # tango confidence intervals
+  # PropCIs::scoreci.mp(x, y, n) computes the interval for (y - x) / n:
+  # sens.diff = (b - c) / n requires (c, b, n); spec.diff = (c - b) / n requires (b, c, n).
   if (ci.method == "tango") {
     # sensitivity    
     b <- tab$diseased[1,2]; c <- tab$diseased[2,1]; n <- tab$diseased[3,3]
-    tango <- PropCIs::scoreci.mp(b, c, n, conf.level=1-alpha)    
+    tango <- PropCIs::scoreci.mp(c, b, n, conf.level=1-alpha)    
     sens.diff.se <- NA    
     sens.diff.cl <- sort(c(tango$conf.int[1], tango$conf.int[2]))
-    if ( (tango$conf.int[1] > sens.diff) | (tango$conf.int[2] < sens.diff))
-      sens.diff.cl <- sort(-1*sens.diff.cl)
     # specificity
     b <- tab$non.diseased[1,2]; c <- tab$non.diseased[2,1]; n <- tab$non.diseased[3,3]
     tango <- PropCIs::scoreci.mp(b, c, n, conf.level=1-alpha)    
     spec.diff.se <- NA    
     spec.diff.cl <- sort(c(tango$conf.int[1], tango$conf.int[2]))
-    if ( (tango$conf.int[1] > spec.diff) | (tango$conf.int[2] < spec.diff))
-      spec.diff.cl <- sort(-1*spec.diff.cl)
   } 
   # results
   sensitivity <- c(sens.1, sens.2, sens.diff, sens.diff.se, sens.diff.cl)
