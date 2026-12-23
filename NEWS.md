@@ -1,7 +1,15 @@
+## DTComPair version 1.2.7 (2026-12-23)
+
+- Corrected an error in `sesp.diff.ci()` affecting the confidence interval
+  for the difference in sensitivity when `ci.method = "tango"`.
+  The confidence interval now follows the convention of Test 2 minus Test 1,
+  consistent with the reported point estimate. The correction was contributed 
+  by M-Colley (GitHub pull request #15) -many thanks!
+
 ## DTComPair version 1.2.6 (2024-09-24)
 
 - The functions `acc.1test()` and `acc.paired()` now allow the user (via the 
-  argument `method.ci`)to choose from a range of differnt types of confidence 
+  argument `method.ci`) to choose from a range of differnt types of confidence 
   intervals.
 
 ## DTComPair version 1.2.4 (2024-04-10)
