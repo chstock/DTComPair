@@ -527,8 +527,7 @@ sesp.exactbinom <- function(tab) {
   diff.sens <- (se.2-se.1); names(diff.sens) <- NULL
   m <- tab$diseased[1,2] + tab$diseased[2,1]
   k <- min(tab$diseased[1,2], tab$diseased[2,1])
-  csum <- 0; for (j in 0:k) csum <- csum+choose(m,j)
-  p.value <- 2*csum*(0.5^m)
+  p.value <- min(1, 2*stats::pbinom(k, m, 0.5))
   sensitivity <- c(se.1,se.2,diff.sens,p.value)
   # specificity
   sp.1 <- acc$Test1$specificity["est"]; sp.2 <- acc$Test2$specificity["est"]
@@ -536,8 +535,7 @@ sesp.exactbinom <- function(tab) {
   diff.spec <- (sp.2-sp.1); names(diff.spec) <- NULL
   m <- tab$non.diseased[1,2] + tab$non.diseased[2,1]
   k <- min(tab$non.diseased[1,2], tab$non.diseased[2,1])
-  csum <- 0; for (j in 0:k) csum <- csum+choose(m,j)
-  p.value <- 2*csum*(0.5^m)
+  p.value <- min(1, 2*stats::pbinom(k, m, 0.5))
   specificity <- c(sp.1,sp.2,diff.spec,p.value)
   # results
   method <- "exactbinom"
