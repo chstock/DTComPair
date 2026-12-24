@@ -56,3 +56,19 @@ stopifnot(out_t1$specificity["diff.lcl"] <= out_t1$specificity["diff"])
 stopifnot(out_t1$specificity["diff"] <= out_t1$specificity["diff.ucl"])
 stopifnot(abs(tango_score_z2(14, 0, 50, out_t1$sensitivity["diff.lcl"]) - z2_target) < 1e-4)
 stopifnot(abs(tango_score_z2(14, 0, 50, out_t1$sensitivity["diff.ucl"]) - z2_target) < 1e-4)
+
+# Agresti-Min intervals must match PropCIs::diffpropci.mp().
+ci_names <- c("diff.lcl", "diff.ucl")
+out_am <- sesp.diff.ci(t1, ci.method = "agresti-min")
+ref_sens <- PropCIs::diffpropci.mp(0, 14, 50, 0.95)$conf.int
+ref_spec <- PropCIs::diffpropci.mp(12, 2, 50, 0.95)$conf.int
+stopifnot(max(abs(out_am$sensitivity[ci_names] - ref_sens)) < 1e-12)
+stopifnot(max(abs(out_am$specificity[ci_names] - ref_spec)) < 1e-12)
+
+# Bonett-Price limits from the example in the manual of statpsych::ci.prop.ps().
+t2 <- read.tab.paired(6, 26, 4, 12,
+                      6, 4, 26, 12)
+out_bp <- sesp.diff.ci(t2, ci.method = "bonett-price")
+ref_bp <- c(0.2548067, 0.6251933)
+stopifnot(max(abs(out_bp$sensitivity[ci_names] - ref_bp)) < 1e-7)
+stopifnot(max(abs(out_bp$specificity[ci_names] - ref_bp)) < 1e-7)
