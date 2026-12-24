@@ -12,7 +12,7 @@
 #' are derived using the relation between predictive values and diagnostic likelihood ratios:
 #' 
 #'   - PPV = 1 / (1 + (1 / pi - 1) / pDLR)
-#'   - NPV = 1 / (1 + (1 / (1 / pi - 1)) / nDLR). 
+#'   - NPV = 1 / (1 + (1 / (1 / pi - 1)) * nDLR).
 #'   
 #' See Newcombe RG (2013). Confidence Intervals for Proportions and Related Measures of Effect Size. Chapman and Hall/ CRC Biostatistics Series (chapters 12.3+5 and 14.9).
 #' 
@@ -44,9 +44,9 @@ pv.prev <- function(pi, acc){
   proj_pv["ppv_est"] <- 1 / (1 + (1/pi - 1) / pdlr_est)
   proj_pv["ppv_lcl"] <- 1 / (1 + (1/pi - 1) / pdlr_lcl)
   proj_pv["ppv_ucl"] <- 1 / (1 + (1/pi - 1) / pdlr_ucl)
-  proj_pv["npv_est"] <- 1 / (1 + (1 /(1/pi - 1)) / ndlr_est)
-  proj_pv["npv_lcl"] <- 1 / (1 + (1 /(1/pi - 1)) / ndlr_lcl)
-  proj_pv["npv_ucl"] <- 1 / (1 + (1 /(1/pi - 1)) / ndlr_ucl)
+  proj_pv["npv_est"] <- 1 / (1 + (1 /(1/pi - 1)) * ndlr_est)
+  proj_pv["npv_lcl"] <- 1 / (1 + (1 /(1/pi - 1)) * ndlr_ucl)
+  proj_pv["npv_ucl"] <- 1 / (1 + (1 /(1/pi - 1)) * ndlr_lcl)
   # return
   return(proj_pv)
 }
