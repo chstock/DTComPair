@@ -19,6 +19,10 @@ tab.1test <-  function(d, y, data=NULL, testname, ...) {
     stop("Disease status (d) must be an integer variable.")
   if ((is.numeric(y)==FALSE) & (is.factor(y)==FALSE))
     stop("Test result (y) must be a integer variable.")
+  if (is.numeric(d) && !all(d %in% c(0, 1)))
+    stop("Disease status (d) must be coded as 0 or 1.")
+  if (is.numeric(y) && !all(y %in% c(0, 1)))
+    stop("Test result (y) must be coded as 0 or 1.")
   d <- as.integer(d); y <- as.integer(y); 
   if (all(unique(d) %in% as.integer(c(0, 1))) == FALSE) 
     stop("Disease status (d) must be coded as 0 or 1.")
@@ -299,6 +303,12 @@ tab.paired <-  function(d, y1, y2, data=NULL, testnames, ...) {
     stop("Test result (y1) must be a numeric or factor variable.")
   if ((is.numeric(y2)==FALSE) & (is.factor(y2)==FALSE))
     stop("Test result (y2) must be a numeric or factor variable.")
+  if (is.numeric(d) && !all(d %in% c(0, 1)))
+    stop("Disease status (d) must be coded as 0 or 1.")
+  if (is.numeric(y1) && !all(y1 %in% c(0, 1)))
+    stop("Test result (y1) must be coded as 0 or 1.")
+  if (is.numeric(y2) && !all(y2 %in% c(0, 1)))
+    stop("Test result (y2) must be coded as 0 or 1.")
   d <- as.integer(d); y1 <- as.integer(y1); y2 <- as.integer(y2);
   if (all(unique(d) %in% as.integer(c(0, 1))) == FALSE)
     stop("Disease status (d) must be coded as 0 or 1.")
