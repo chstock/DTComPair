@@ -25,8 +25,7 @@
 
 - Fixed [`DLR()`](https://chstock.github.io/DTComPair/reference/DLR.md)
   to use the disease-status variable specified by the `diseasestatus`
-  argument rather than assuming that the variable is named `d`
-  ([\#20](https://github.com/chstock/DTComPair/issues/20)).
+  argument rather than assuming that the variable is named `d`.
 
 - Improved input validation in
   [`tab.1test()`](https://chstock.github.io/DTComPair/reference/tab.1test.md)
