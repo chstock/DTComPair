@@ -62,7 +62,7 @@
     <p>Predictive values, assuming a certain prevalence of the disease,
 are derived using the relation between predictive values and diagnostic likelihood ratios:</p>
 <p>- PPV = 1 / (1 + (1 / pi - 1) / pDLR)
-  - NPV = 1 / (1 + (1 / (1 / pi - 1)) / nDLR).</p>
+  - NPV = 1 / (1 + (1 / (1 / pi - 1)) * nDLR).</p>
 <p>See Newcombe RG (2013). Confidence Intervals for Proportions and Related Measures of Effect Size. Chapman and Hall/ CRC Biostatistics Series (chapters 12.3+5 and 14.9).</p>
 <p>The alpha-level of (1-alpha)-confidence intervals is inherited from `acc.1test`.</p>
     </div>
@@ -78,10 +78,10 @@ are derived using the relation between predictive values and diagnostic likeliho
 <span class="r-in"><span><span class="va">a2</span> <span class="op">&lt;-</span> <span class="fu"><a href="acc.1test.html">acc.1test</a></span><span class="op">(</span><span class="va">a1</span>, alpha <span class="op">=</span> <span class="fl">0.05</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">pv.prev</span><span class="op">(</span>pi<span class="op">=</span><span class="fl">0.2</span>, acc<span class="op">=</span><span class="va">a2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        pi   ppv_est   ppv_lcl   ppv_ucl   npv_est   npv_lcl   npv_ucl </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.2000000 0.4060975 0.3636661 0.4499788 0.4139116 0.3516837 0.4790149 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.2000000 0.4060975 0.3636661 0.4499788 0.9577267 0.9456577 0.9672082 </span>
 <span class="r-in"><span><span class="fu">pv.prev</span><span class="op">(</span>pi<span class="op">=</span><span class="fl">0.5</span>, acc<span class="op">=</span><span class="va">a2</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>        pi   ppv_est   ppv_lcl   ppv_ucl   npv_est   npv_lcl   npv_ucl </span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 0.5000000 0.7322704 0.6956794 0.7659421 0.1500623 0.1194193 0.1868994 </span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 0.5000000 0.7322704 0.6956794 0.7659421 0.8499377 0.8131006 0.8805807 </span>
 <span class="r-in"><span></span></span>
 </code></pre></div>
     </div>
