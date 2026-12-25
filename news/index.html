@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">DTComPair</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.2.7</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -32,8 +32,15 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="1.2.7" id="dtcompair-version-127-2026-12-23">DTComPair version 1.2.7 (2026-12-23)<a class="anchor" aria-label="anchor" href="#dtcompair-version-127-2026-12-23"></a></h2>
-<ul><li>Corrected an error in <code><a href="../reference/sesp.diff.ci.html">sesp.diff.ci()</a></code> affecting the confidence interval for the difference in sensitivity when <code>ci.method = "tango"</code>. The confidence interval now follows the convention of Test 2 minus Test 1, consistent with the reported point estimate. The correction was contributed by M-Colley (GitHub pull request <a href="https://github.com/chstock/DTComPair/issues/15" class="external-link">#15</a>) -many thanks!</li>
+<h2 class="pkg-version" data-toc-text="1.3" id="dtcompair-version-13-2026-12-25">DTComPair version 1.3 (2026-12-25)<a class="anchor" aria-label="anchor" href="#dtcompair-version-13-2026-12-25"></a></h2>
+<ul><li><p>Fixed the orientation of Tango confidence intervals for differences in sensitivity in <code><a href="../reference/sesp.diff.ci.html">sesp.diff.ci()</a></code>. The confidence intervals are now consistent with the direction of the estimated difference.</p></li>
+<li><p>Corrected the calculation of negative predictive values in <code><a href="../reference/pv.prev.html">pv.prev()</a></code>. The correction affects the NPV estimate and its confidence limits.</p></li>
+<li><p>Corrected the centering of Agresti-Min and Bonett-Price confidence intervals in <code><a href="../reference/sesp.diff.ci.html">sesp.diff.ci()</a></code>. Confidence limits are now calculated using the adjusted proportions required by the respective methods.</p></li>
+<li><p>Corrected exact binomial p-values in <code><a href="../reference/sesp.exactbinom.html">sesp.exactbinom()</a></code>. The revised calculation avoids p-values exceeding 1 and numerical overflow for large discordant counts.</p></li>
+<li><p>Fixed <code><a href="../reference/DLR.html">DLR()</a></code> to use the disease-status variable specified by the <code>diseasestatus</code> argument rather than assuming that the variable is named <code>d</code> (<a href="https://github.com/chstock/DTComPair/issues/20" class="external-link">#20</a>).</p></li>
+<li><p>Improved input validation in <code><a href="../reference/tab.1test.html">tab.1test()</a></code> and <code><a href="../reference/tab.paired.html">tab.paired()</a></code>. Numeric test results must now be coded as 0 or 1; other numeric values produce an error instead of being silently converted.</p></li>
+<li><p>Corrected an error in <code><a href="../reference/sesp.diff.ci.html">sesp.diff.ci()</a></code> affecting the confidence interval for the difference in sensitivity when <code>ci.method = "tango"</code>. The confidence interval now follows the convention of Test 2 minus Test 1, consistent with the reported point estimate.</p></li>
+<li><p>All updates were proposed by M-Colley - many thanks!</p></li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.2.6" id="dtcompair-version-126-2024-09-24">DTComPair version 1.2.6 (2024-09-24)<a class="anchor" aria-label="anchor" href="#dtcompair-version-126-2024-09-24"></a></h2><p class="text-muted">CRAN release: 2024-09-24</p>
