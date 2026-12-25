@@ -16,7 +16,7 @@
   discordant counts.
 
 - Fixed `DLR()` to use the disease-status variable specified by the 
-  `diseasestatus` argument rather than assuming that the variable is named `d` (#20).
+  `diseasestatus` argument rather than assuming that the variable is named `d`.
 
 - Improved input validation in `tab.1test()` and `tab.paired()`. Numeric test 
   results must now be coded as 0 or 1; other numeric values produce an  error 
