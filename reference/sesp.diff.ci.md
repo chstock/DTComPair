@@ -156,11 +156,11 @@ sesp.diff.ci(t1, ci.method="wald", cont.corr=TRUE)
 sesp.diff.ci(t1, ci.method="agresti-min")
 #> $sensitivity
 #>      test1      test2       diff    diff.se   diff.lcl   diff.ucl 
-#> 0.36000000 0.64000000 0.28000000 0.06444681 0.15368658 0.40631342 
+#> 0.36000000 0.64000000 0.28000000 0.06444681 0.14291735 0.39554419 
 #> 
 #> $specificity
 #>       test1       test2        diff     diff.se    diff.lcl    diff.ucl 
-#>  0.60000000  0.40000000 -0.20000000  0.06954236 -0.33630053 -0.06369947 
+#>  0.60000000  0.40000000 -0.20000000  0.06954236 -0.32860822 -0.05600717 
 #> 
 #> $ci.method
 #> [1] "agresti-min"
