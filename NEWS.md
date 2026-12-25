@@ -1,10 +1,33 @@
-## DTComPair version 1.2.7 (2026-12-23)
+## DTComPair version 1.3 (2026-12-25)
+
+- Fixed the orientation of Tango confidence intervals for differences in 
+  sensitivity in `sesp.diff.ci()`. The confidence intervals are now consistent 
+  with the direction of the estimated difference.
+
+- Corrected the calculation of negative predictive values in `pv.prev()`. The 
+  correction affects the NPV estimate and its confidence limits.
+
+- Corrected the centering of Agresti-Min and Bonett-Price confidence intervals 
+  in `sesp.diff.ci()`. Confidence limits are now calculated using the adjusted 
+  proportions required by the respective methods.
+
+- Corrected exact binomial p-values in `sesp.exactbinom()`. The revised 
+  calculation avoids p-values exceeding 1 and numerical overflow for large 
+  discordant counts.
+
+- Fixed `DLR()` to use the disease-status variable specified by the 
+  `diseasestatus` argument rather than assuming that the variable is named `d` (#20).
+
+- Improved input validation in `tab.1test()` and `tab.paired()`. Numeric test 
+  results must now be coded as 0 or 1; other numeric values produce an  error 
+  instead of being silently converted.
 
 - Corrected an error in `sesp.diff.ci()` affecting the confidence interval
-  for the difference in sensitivity when `ci.method = "tango"`.
-  The confidence interval now follows the convention of Test 2 minus Test 1,
-  consistent with the reported point estimate. The correction was contributed 
-  by M-Colley (GitHub pull request #15) -many thanks!
+  for the difference in sensitivity when `ci.method = "tango"`.  The confidence 
+  interval now follows the convention of Test 2 minus Test 1, consistent with 
+  the reported point estimate. 
+  
+- All updates were proposed by M-Colley - many thanks!
 
 ## DTComPair version 1.2.6 (2024-09-24)
 
