@@ -25,5 +25,5 @@ Suggests:
     knitr,
     rmarkdown,
     spelling
-RoxygenNote: 7.3.1
 Language: en-US
+Config/roxygen2/version: 8.1.2

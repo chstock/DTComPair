@@ -25,20 +25,24 @@ export(sesp.rel)
 export(tab.1test)
 export(tab.paired)
 export(tpffpf.rel)
-importFrom(PropCIs,add4ci)
-importFrom(PropCIs,addz2ci)
-importFrom(PropCIs,blakerci)
-importFrom(PropCIs,exactci)
-importFrom(PropCIs,midPci)
-importFrom(PropCIs,scoreci)
-importFrom(PropCIs,scoreci.mp)
+importFrom(PropCIs,
+  add4ci,
+  addz2ci,
+  blakerci,
+  exactci,
+  midPci,
+  scoreci,
+  scoreci.mp
+)
 importFrom(assertthat,assert_that)
-importFrom(stats,as.formula)
-importFrom(stats,binomial)
-importFrom(stats,coef)
-importFrom(stats,formula)
-importFrom(stats,model.matrix)
-importFrom(stats,pchisq)
-importFrom(stats,pnorm)
-importFrom(stats,qnorm)
-importFrom(stats,terms)
+importFrom(stats,
+  as.formula,
+  binomial,
+  coef,
+  formula,
+  model.matrix,
+  pchisq,
+  pnorm,
+  qnorm,
+  terms
+)
