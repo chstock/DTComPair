@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Comparison of the accuracy of two binary diagnostic tests in a "paired" study design, i.e. when each test is applied to each subject in the study.
+Provides methods for estimating and comparing the diagnostic accuracy of two binary diagnostic tests evaluated on the same subjects. Includes methods for sensitivity, specificity, positive and negative predictive values, and diagnostic likelihood ratios, with confidence intervals and statistical tests accounting for the paired study design.
 }
 \seealso{
 Useful links:
