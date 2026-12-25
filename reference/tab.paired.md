@@ -77,7 +77,7 @@ Returns a list of class `tab.paired`:
 
 Objects of class `tab.paired` are essential arguments for various
 functions in the
-[`DTComPair`](https://chstock.github.io/DTComPair/reference/dtcompair-package.md)-package.
+[`DTComPair`](https://chstock.github.io/DTComPair/reference/DTComPair-package.md)-package.
 
 ## See also
 

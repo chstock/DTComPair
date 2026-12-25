@@ -213,9 +213,6 @@ pv.rpv(b1)
   : Accuracy of Two Binary Diagnostic Tests in a Paired Study Design
 - [`dlr.regtest()`](https://chstock.github.io/DTComPair/reference/dlr.regtest.md)
   : Differences in Diagnostic Likelihood Ratios
-- [`DTComPair-package`](https://chstock.github.io/DTComPair/reference/dtcompair-package.rd)
-  [`DTComPair`](https://chstock.github.io/DTComPair/reference/dtcompair-package.rd)
-  : Comparison of Binary Diagnostic Tests in a Paired Study Design
 - [`ellipse.pv.rpv()`](https://chstock.github.io/DTComPair/reference/ellipse.pv.rpv.md)
   : Elliptical joint confidence region for relative positive and
   negative predictive value
