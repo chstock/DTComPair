@@ -238,7 +238,7 @@ acc.1test <- function(tab, alpha, testname, method.ci, ...) {
     "ndlr" = ndlr,
     "alpha" = alpha,
     "testname" = testname,
-    "method.ci" = as.character(substitute(method.ci))
+    "method.ci" = method.ci
   )
   class(results) <- "acc.1test"
   return(results)
