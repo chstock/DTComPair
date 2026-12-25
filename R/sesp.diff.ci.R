@@ -51,11 +51,11 @@ sesp.diff.ci <- function(tab, ci.method, alpha, cont.corr) {
     # sensitivity    
     b <- tab$diseased[1,2]+k; c <- tab$diseased[2,1]+k; n <- tab$diseased[3,3]+4*k
     sens.diff.se <- (sqrt((b+c) - ((b-c)**2) / n) / n) 
-    sens.diff.cl <- sens.diff + c(-1,1) * qnorm(1-alpha/2) * sens.diff.se
+    sens.diff.cl <- (b-c)/n + c(-1,1) * qnorm(1-alpha/2) * sens.diff.se
     # specificity
     b <- tab$non.diseased[1,2]+k; c <- tab$non.diseased[2,1]+k; n <- tab$non.diseased[3,3]+4*k
     spec.diff.se <- (sqrt((b+c) - ((b-c)**2) / n) / n) 
-    spec.diff.cl <- spec.diff + c(-1,1) * qnorm(1-alpha/2) * spec.diff.se    
+    spec.diff.cl <- (c-b)/n + c(-1,1) * qnorm(1-alpha/2) * spec.diff.se
   }  
   # bonett-price confidence intervals
   if (ci.method == "bonett-price") {
@@ -63,12 +63,12 @@ sesp.diff.ci <- function(tab, ci.method, alpha, cont.corr) {
     b <- tab$diseased[1,2]; c <- tab$diseased[2,1]; n <- tab$diseased[3,3]
     p2 <- (b+1) / (n+2); p3 <- (c+1) / (n+2)
     sens.diff.se <- sqrt( (p2 + p3 - (p2-p3)^2) / (n+2) ) 
-    sens.diff.cl <- sens.diff + c(-1,1) * qnorm(1-alpha/2) * sens.diff.se
+    sens.diff.cl <- p2-p3 + c(-1,1) * qnorm(1-alpha/2) * sens.diff.se
     # specificity
     b <- tab$non.diseased[1,2]; c <- tab$non.diseased[2,1]; n <- tab$non.diseased[3,3]
     p2 <- (b+1) / (n+2); p3 <- (c+1) / (n+2)
     spec.diff.se <- sqrt( (p2 + p3 - (p2-p3)^2) / (n+2) )  
-    spec.diff.cl <- spec.diff + c(-1,1) * qnorm(1-alpha/2) * spec.diff.se    
+    spec.diff.cl <- p3-p2 + c(-1,1) * qnorm(1-alpha/2) * spec.diff.se
   }  
   # tango confidence intervals
   # PropCIs::scoreci.mp(x, y, n) computes the interval for (y - x) / n:
