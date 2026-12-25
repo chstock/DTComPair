@@ -19,7 +19,7 @@ DLR <- function(basemodel, augmentedmodel, diseasestatus,
 
   # subject id
   # in case optional cluster variable is specified
-  if (!is.null(clustervar)) dat$subjid <- dat[,clustervar] else dat$subjid <- 1:nrow(dat)  
+  if (!is.null(clustervar)) dat$subjid <- as.integer(factor(dat[[clustervar]])) else dat$subjid <- 1:nrow(dat)  
   
   ### Gu and Pepe, Biostatistics, 2009, appendix
   # step 1: duplicate records 
