@@ -40,6 +40,7 @@
 <li><p>Fixed <code><a href="../reference/DLR.html">DLR()</a></code> to use the disease-status variable specified by the <code>diseasestatus</code> argument rather than assuming that the variable is named <code>d</code>.</p></li>
 <li><p>Improved input validation in <code><a href="../reference/tab.1test.html">tab.1test()</a></code> and <code><a href="../reference/tab.paired.html">tab.paired()</a></code>. Numeric test results must now be coded as 0 or 1; other numeric values produce an error instead of being silently converted.</p></li>
 <li><p>Corrected an error in <code><a href="../reference/sesp.diff.ci.html">sesp.diff.ci()</a></code> affecting the confidence interval for the difference in sensitivity when <code>ci.method = "tango"</code>. The confidence interval now follows the convention of Test 2 minus Test 1, consistent with the reported point estimate.</p></li>
+<li><p>Fixed the <code>method.ci</code> element returned by <code><a href="../reference/acc.1test.html">acc.1test()</a></code> and <code><a href="../reference/acc.paired.html">acc.paired()</a></code>, which held the name of the argument or variable, such as <code>"method.ci"</code>, instead of the method that was used.</p></li>
 <li><p>All updates were proposed by M-Colley - many thanks!</p></li>
 </ul></div>
     <div class="section level2">
