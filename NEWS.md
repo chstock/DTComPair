@@ -27,6 +27,10 @@
   interval now follows the convention of Test 2 minus Test 1, consistent with 
   the reported point estimate. 
   
+- Fixed the `method.ci` element returned by `acc.1test()` and `acc.paired()`,
+  which held the name of the argument or variable, such as `"method.ci"`,
+  instead of the method that was used.
+
 - All updates were proposed by M-Colley - many thanks!
 
 ## DTComPair version 1.2.6 (2024-09-24)
